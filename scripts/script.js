@@ -137,7 +137,7 @@ function addToBasket(index) {
         addItems(indexNum);
 
         document.getElementById(`add-to-basket-${index}`).innerHTML="Added " + myOrders[indexNum].amount;
-        
+        document.getElementById("basket").style.display="flex";
     } else {
         increaseItemsAmount(indexNum);
         document.getElementById(`add-to-basket-${index}`).innerHTML="Added " + myOrders[indexNum].amount;
@@ -222,4 +222,13 @@ closeDialog.addEventListener("click", () => {
 
 function orderCompleted() {
     myDialog.showModal();
+    document.getElementById("basket").style.display="none";
+    myOrders = [];
+    clearAddButtons();
+}
+function clearAddButtons(){
+    for (let i = 0; i < myDishes.length; i++) {
+        document.getElementById(`add-to-basket-${i}`).innerHTML="Add to basket";
+        
+    }
 }
