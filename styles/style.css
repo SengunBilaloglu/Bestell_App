@@ -131,6 +131,7 @@ main {
     width: 207px;
     height: 121px;
     border-radius: 12px;
+    object-fit: cover;
 }
 
 .meal-text {
@@ -449,10 +450,11 @@ dialog[open] {
 }
 
 .menu-bar-mobile {
-    width: 100%;
+    /* width: 100%;
     display: flex;
     position: fixed;
     left: 0;
+    right: 0;
     bottom: 0;
     justify-content: center;
     align-items: center;
@@ -461,6 +463,21 @@ dialog[open] {
     padding-bottom: 24px;
     padding-left: 25px;
     padding-right: 25px;
+    background-color: var(--sticky);
+    box-sizing: border-box; */
+
+   
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 78px;
+    padding: 24px 25px;
     background-color: var(--sticky);
 }
 
@@ -474,6 +491,16 @@ dialog[open] {
 @media screen and (max-width:1440px) {
     .navbar-menu {
         display: none;
+    }
+}
+
+@media screen and (min-width:1440px) {
+    .menu-bar-mobile {
+        display: none;
+    }
+
+    .footer{
+        margin-bottom: unset;
     }
 }
 
@@ -521,10 +548,97 @@ dialog[open] {
         font-size: 22px;
     }
 
-    .hero-text-2{
+    .hero-text-2 {
         text-align: center;
         margin-top: 20px;
         line-height: 120%;
+    }
+
+    .divider {
+        height: 60px;
+    }
+
+    .divider-info {
+        width: 320px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0px;
+        position: absolute;
+        z-index: 1;
+        height: 150px;
+        margin-top: -50px;
+    }
+
+    .divider-img {
+        height: 60px;
+        margin-left: 0;
+        /* margin-top: -15px; */
+    }
+
+    .divider-header {
+        display: none;
+    }
+
+    .divider-header-mobile {
+        font-size: 32px;
+        display: flex;
+        font-weight: 700;
+        color: var(--divider-text);
+    }
+
+    .container {
+        width: 320px;
+    }
+    
+    .meals-div{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .meal-div {
+        width: 300px;
+        height: 250px;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+        box-sizing: border-box;
+        gap: 0px;
+    }
+
+    .meal-img {
+        width: 280px;
+        height: 70px;
+    }
+
+    .meal-text {
+        flex-direction: column;
+    }
+
+    .price-and-add {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .header-and-description {
+        width: unset;
+        display: flex;
+        flex-direction: column;
+    }
+    .meal-name{
+        line-height: 1.2;
+    }
+     .meal-description{
+        line-height: 1.2;
+    }
+    footer {
+        height: 128px;
+        /* width: 320px; */
+        justify-content: left;
+        /* margin-bottom: 78px; */
+        display: flex;
+        flex-direction: column;
+        gap: 0;
     }
 
 }
