@@ -47,7 +47,7 @@ function renderBasketItems() {
         dishNameId.innerHTML = myOrders[i].name;
 
         let quantityId = document.getElementById(`quantity-${i}`);
-        quantityId.innerHTML = myOrders[i].amount;
+        quantityId.innerHTML =" "+ myOrders[i].amount+ " ";
 
         let priceId = document.getElementById(`price-${i}`);
         priceId.innerHTML = (myOrders[i].price * myOrders[i].amount).toFixed(2).toString().replace(".", ",") + "€";
@@ -65,7 +65,7 @@ function increaseItemsAmount(indexNum) {
     let amountId = document.getElementById(`dish-amount-${indexNum}`);
     amountId.innerHTML = myOrders[indexNum].amount;
     let quantityId = document.getElementById(`quantity-${indexNum}`);
-    quantityId.innerHTML = myOrders[indexNum].amount;
+    quantityId.innerHTML = " "+ myOrders[indexNum].amount+ " ";
     let priceId = document.getElementById(`price-${indexNum}`);
     priceId.innerHTML = (myOrders[indexNum].price * myOrders[indexNum].amount).toFixed(2).toString().replace(".", ",") + "€";
 
@@ -83,7 +83,7 @@ function decreaseItemsAmount(indexNum) {
     let amountId = document.getElementById(`dish-amount-${indexNum}`);
     amountId.innerHTML = myOrders[indexNum].amount;
     let quantityId = document.getElementById(`quantity-${indexNum}`);
-    quantityId.innerHTML = myOrders[indexNum].amount;
+    quantityId.innerHTML = " "+ myOrders[indexNum].amount+ " ";
     let priceId = document.getElementById(`price-${indexNum}`);
     priceId.innerHTML = (myOrders[indexNum].price * myOrders[indexNum].amount).toFixed(2).toString().replace(".", ",") + "€";
 
@@ -106,7 +106,7 @@ function addItems(indexNum) {
     let dishNameId = document.getElementById(`dish-name-${indexNum}`);
     dishNameId.innerHTML = myOrders[indexNum].name;
     let quantityId = document.getElementById(`quantity-${indexNum}`);
-    quantityId.innerHTML = myOrders[indexNum].amount;
+    quantityId.innerHTML = " "+ myOrders[indexNum].amount+ " ";
     let priceId = document.getElementById(`price-${indexNum}`);
     priceId.innerHTML = myOrders[indexNum].price.toString().replace(".", ",") + "€";
 
@@ -211,11 +211,15 @@ function showMinusButton(index) {
     document.getElementById(`delete-button2-${index}`).style.display = "flex";
 }
 
-const dialog = document.getElementById("myDialog");
-const openBtn = document.getElementById("buy-now-price");
 
-openBtn.addEventListener("click", () => {
-    dialog.showModal();
+const myDialog = document.getElementById("myDialog");
+const closeDialog = document.getElementById("closeDialog");
+
+// X butonuna tıklayınca kapat
+closeDialog.addEventListener("click", () => {
+    myDialog.close();
 });
 
-
+function orderCompleted() {
+    myDialog.showModal();
+}

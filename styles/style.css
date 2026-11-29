@@ -265,10 +265,17 @@ main {
 .delete-button>img {
     width: 24px;
     height: 24px;
+    transition: transform 0.2s ease;
+}
+.delete-button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 }
 
-.delete-button:hover {
-    cursor: pointer;
+.delete-button:hover img {
+      content: url("./assets/icons/delete-hover.png"); 
 }
 
 footer {
@@ -368,6 +375,7 @@ a {
     font-size: 32px;
     font-weight: 700;
     letter-spacing: 0%;
+    cursor: pointer;
 }
 
 .payment-div {
@@ -404,4 +412,44 @@ dialog {
   padding: 20px;
   width: 415px;
   height: 269px;
+  background-color: var(--sticky);
+  
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+dialog[open] {
+    display: flex;
+}
+.dialog-header{
+    display: flex;
+    justify-content: right;
+}
+.close-btn{
+      position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: var(--meal-bg);
+    font-size: 30px;
+    cursor: pointer;
+    line-height: 1;
+}
+.confirmed-header{
+    color: var(--meal-bg);
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 120%;
+}
+.confirmed-text{
+    color: var(--meal-bg);
+    font-weight: 700;
+    font-size: 29px;
+    line-height: 120%;
+   
+}
+
+#myDialog img {
+    max-width: 100%;
 }

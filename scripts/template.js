@@ -32,7 +32,7 @@ function getBasketTemplate(orderIndex) {
                             <div class="delete-and-price">
                                 <div id="basket-delete-div-${orderIndex}" class="basket-delete-div">
                                     <a id="delete-button-${orderIndex}" class="delete-button" onclick="deleteOrder(${orderIndex})">
-                                        <img src="./assets/icons/delete.png">
+                                        <img id="delete-img" src="./assets/icons/delete.png">
                                     </a>
                                     <a id="minus-button-${orderIndex}" class="minus-button" onclick="decreaseItemsAmount(${orderIndex})"> - </a>
                                     <p id="quantity-${orderIndex}">1</p>

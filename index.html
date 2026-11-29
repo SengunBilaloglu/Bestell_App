@@ -77,7 +77,7 @@
                             <p id="total">€</p>
                         </div>
                         <div class="button-div">
-                            <button class="buy-now-price" id="buy-now-price">
+                            <button class="buy-now-price" id="buy-now-price" onclick="orderCompleted()">
                                 Buy now (Price)
                             </button>
                         </div>
@@ -144,12 +144,13 @@
     </footer>
 
     <dialog id="myDialog">
-            <h2>Başlık</h2>
-            <p>Bu bir modal penceredir.</p>
-            <form method="dialog">
-                <button>Kapat</button>
-            </form>
-        </dialog>
+        <span class="dialog-header">
+            <button class="close-btn" id="closeDialog" aria-label="Close">×</button>
+        </span>
+        <img src="./assets/icons/order-confirmed.png" alt="confirmed">
+        <span class="confirmed-header">Order confirmed!</span>
+        <span class="confirmed-text">Your food is on the way!</span>
+    </dialog>
 
     <script src="./scripts/db.js"></script>
     <script src="./scripts/script.js"></script>
