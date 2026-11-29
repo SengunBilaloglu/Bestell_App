@@ -9,7 +9,6 @@ function render() {
     pizzasRef.innerHTML = "";
     let saladsRef = document.getElementById("salad-meals");
     saladsRef.innerHTML = "";
-
     for (let i = 0; i < myDishes.length; i++) {
         if (myDishes[i].categoryID == 1) {
             burgersRef.innerHTML += getMealsTemplate(i);
@@ -20,7 +19,6 @@ function render() {
         else if (myDishes[i].categoryID == 3) {
             saladsRef.innerHTML += getMealsTemplate(i);
         }
-
         let mealNameRef = document.getElementById(`meal-name-${i}`);
         mealNameRef.innerHTML = myDishes[i].name;
         let mealDescriptionRef = document.getElementById(`meal-description-${i}`);
@@ -35,7 +33,6 @@ function render() {
 function renderBasketItems() {
     let basketRef = document.getElementById("basket-items");
     basketRef.innerHTML = "";
-
     for (let i = 0; i < myOrders.length; i++) {
         basketRef.innerHTML += getBasketTemplate(i);
     }
@@ -47,7 +44,7 @@ function renderBasketItems() {
         dishNameId.innerHTML = myOrders[i].name;
 
         let quantityId = document.getElementById(`quantity-${i}`);
-        quantityId.innerHTML =" "+ myOrders[i].amount+ " ";
+        quantityId.innerHTML = " " + myOrders[i].amount + " ";
 
         let priceId = document.getElementById(`price-${i}`);
         priceId.innerHTML = (myOrders[i].price * myOrders[i].amount).toFixed(2).toString().replace(".", ",") + "€";
@@ -65,7 +62,7 @@ function increaseItemsAmount(indexNum) {
     let amountId = document.getElementById(`dish-amount-${indexNum}`);
     amountId.innerHTML = myOrders[indexNum].amount;
     let quantityId = document.getElementById(`quantity-${indexNum}`);
-    quantityId.innerHTML = " "+ myOrders[indexNum].amount+ " ";
+    quantityId.innerHTML = " " + myOrders[indexNum].amount + " ";
     let priceId = document.getElementById(`price-${indexNum}`);
     priceId.innerHTML = (myOrders[indexNum].price * myOrders[indexNum].amount).toFixed(2).toString().replace(".", ",") + "€";
 
@@ -74,7 +71,7 @@ function increaseItemsAmount(indexNum) {
     } else {
         showMinusButton(indexNum);
     }
-    document.getElementById(`add-to-basket-${getDishIndex(indexNum)}`).innerHTML="Added " + myOrders[indexNum].amount;
+    document.getElementById(`add-to-basket-${getDishIndex(indexNum)}`).innerHTML = "Added " + myOrders[indexNum].amount;
     setPrice();
 }
 
@@ -83,7 +80,7 @@ function decreaseItemsAmount(indexNum) {
     let amountId = document.getElementById(`dish-amount-${indexNum}`);
     amountId.innerHTML = myOrders[indexNum].amount;
     let quantityId = document.getElementById(`quantity-${indexNum}`);
-    quantityId.innerHTML = " "+ myOrders[indexNum].amount+ " ";
+    quantityId.innerHTML = " " + myOrders[indexNum].amount + " ";
     let priceId = document.getElementById(`price-${indexNum}`);
     priceId.innerHTML = (myOrders[indexNum].price * myOrders[indexNum].amount).toFixed(2).toString().replace(".", ",") + "€";
 
@@ -92,7 +89,7 @@ function decreaseItemsAmount(indexNum) {
     } else {
         showMinusButton(indexNum);
     }
-    document.getElementById(`add-to-basket-${getDishIndex(indexNum)}`).innerHTML="Added " + myOrders[indexNum].amount;
+    document.getElementById(`add-to-basket-${getDishIndex(indexNum)}`).innerHTML = "Added " + myOrders[indexNum].amount;
     setPrice();
 }
 
@@ -104,7 +101,7 @@ function addItems(indexNum) {
     let dishNameId = document.getElementById(`dish-name-${indexNum}`);
     dishNameId.innerHTML = myOrders[indexNum].name;
     let quantityId = document.getElementById(`quantity-${indexNum}`);
-    quantityId.innerHTML = " "+ myOrders[indexNum].amount+ " ";
+    quantityId.innerHTML = " " + myOrders[indexNum].amount + " ";
     let priceId = document.getElementById(`price-${indexNum}`);
     priceId.innerHTML = myOrders[indexNum].price.toString().replace(".", ",") + "€";
 
@@ -117,10 +114,8 @@ function addItems(indexNum) {
 
 function addToBasket(index) {
     let indexNum = getOrderIndex(index);
-    
     document.getElementById("basket-full").style.display = "flex";
     document.getElementById("basket-empty").style.display = "none";
-
     if (indexNum == -1) {
         myOrders.push(
             {
@@ -130,29 +125,26 @@ function addToBasket(index) {
                 amount: 1
             }
         );
-
         indexNum = myOrders.length - 1;
         addItems(indexNum);
-
-        document.getElementById(`add-to-basket-${index}`).innerHTML="Added " + myOrders[indexNum].amount;
-        document.getElementById("basket").style.display="flex";
+        document.getElementById(`add-to-basket-${index}`).innerHTML = "Added " + myOrders[indexNum].amount;
+        document.getElementById("basket").style.display = "flex";
     } else {
         increaseItemsAmount(indexNum);
-        document.getElementById(`add-to-basket-${index}`).innerHTML="Added " + myOrders[indexNum].amount;
+        document.getElementById(`add-to-basket-${index}`).innerHTML = "Added " + myOrders[indexNum].amount;
     }
-    
     setPrice();
 }
 
 function getOrderIndex(dishIndex) {
-    let productIdDish=myDishes[dishIndex].productId;
+    let productIdDish = myDishes[dishIndex].productId;
     let indexOfOrders = myOrders.findIndex(order => order.productId === productIdDish);
     return indexOfOrders;
 }
 
 function getDishIndex(orderIndex) {
-    let productIdOrder=myOrders[orderIndex].productId;
-    let indexofDishes=myDishes.findIndex(order => order.productId === productIdOrder); 
+    let productIdOrder = myOrders[orderIndex].productId;
+    let indexofDishes = myDishes.findIndex(order => order.productId === productIdOrder);
     return indexofDishes;
 }
 
@@ -175,13 +167,12 @@ function calculateTotalPrice(subTotal) {
     return totalPrice;
 }
 
-function deleteOrder(orderIndex) {       
-    document.getElementById(`add-to-basket-${getDishIndex(orderIndex)}`).innerHTML="Add to basket";
-
+function deleteOrder(orderIndex) {
+    document.getElementById(`add-to-basket-${getDishIndex(orderIndex)}`).innerHTML = "Add to basket";
     myOrders.splice(orderIndex, 1);
     renderBasketItems();
     if (myOrders.length > 0) {
-       setPrice();
+        setPrice();
     }
     else {
         document.getElementById("basket-full").style.display = "none";
@@ -189,7 +180,6 @@ function deleteOrder(orderIndex) {
     }
     setPrice();
 }
-
 
 function setPrice() {
     document.getElementById("subtotal").innerHTML = calculateSubtotal().toFixed(2).toString().replace(".", ",") + "€";
@@ -209,24 +199,22 @@ function showMinusButton(index) {
     document.getElementById(`delete-button2-${index}`).style.display = "flex";
 }
 
-
 const myDialog = document.getElementById("myDialog");
 const closeDialog = document.getElementById("closeDialog");
 
-// X butonuna tıklayınca kapat
 closeDialog.addEventListener("click", () => {
     myDialog.close();
 });
 
 function orderCompleted() {
     myDialog.showModal();
-    document.getElementById("basket").style.display="none";
+    document.getElementById("basket").style.display = "none";
     myOrders = [];
     clearAddButtons();
     renderBasketItems();
 }
-function clearAddButtons(){
+function clearAddButtons() {
     for (let i = 0; i < myDishes.length; i++) {
-        document.getElementById(`add-to-basket-${i}`).innerHTML="Add to basket";
+        document.getElementById(`add-to-basket-${i}`).innerHTML = "Add to basket";
     }
 }

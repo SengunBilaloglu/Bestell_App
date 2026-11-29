@@ -9,7 +9,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    /* padding: 49px 119px 49px 119px; */
 }
 
 nav {
@@ -131,14 +130,12 @@ main {
     width: 207px;
     height: 121px;
     border-radius: 12px;
-
 }
 
 .meal-text {
     display: flex;
     justify-content: left;
     align-items: center;
-
 }
 
 .header-and-description {
@@ -170,8 +167,6 @@ main {
     height: 30px;
     border: none;
     border-radius: 20px;
-    /* padding: 5px 8px 5px 8px; */
-    /* gap: 8px; */
     background-color: var(--divider-text);
     align-items: center;
     font-weight: 600;
@@ -218,10 +213,8 @@ main {
     padding: 20px;
     text-align: center;
     box-sizing: border-box;
-
     left: 0px;
     top: 0;
-    /* bottom: 0; */
     position: sticky;
 }
 
@@ -283,11 +276,9 @@ footer {
     height: 128px;
     background-color: var(--navbar);
     color: rgba(255, 255, 255, 1);
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 72px;
     margin-top: 50px;
 }
@@ -301,7 +292,6 @@ footer>span {
 footer>a {
     text-decoration: none;
     color: rgba(255, 255, 255, 1);
-    ;
 }
 
 .basket-items {
@@ -369,7 +359,6 @@ a {
     width: 320px;
     height: 64px;
     border-radius: 60px;
-    /* padding: 13px 55px 13px 55px; */
     color: var(--button-color);
     background-color: var(--navbar);
     font-size: 32px;
@@ -387,7 +376,6 @@ a {
 
 .basket-full {
     display: none;
-    /* display: flex; */
     flex-direction: column;
     gap: 20px;
 }
@@ -398,9 +386,9 @@ a {
 }
 
 dialog::backdrop {
-   
   background: rgba(0, 0, 0, 0.5);
 }
+
 dialog {
   position: fixed;
   top: 50%;
@@ -413,18 +401,20 @@ dialog {
   width: 415px;
   height: 269px;
   background-color: var(--sticky);
-  
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
+
 dialog[open] {
     display: flex;
 }
+
 .dialog-header{
     display: flex;
     justify-content: right;
 }
+
 .close-btn{
       position: absolute;
     top: 15px;
@@ -436,12 +426,14 @@ dialog[open] {
     cursor: pointer;
     line-height: 1;
 }
+
 .confirmed-header{
     color: var(--meal-bg);
     font-weight: 700;
     font-size: 42px;
     line-height: 120%;
 }
+
 .confirmed-text{
     color: var(--meal-bg);
     font-weight: 700;
