@@ -97,10 +97,8 @@ function decreaseItemsAmount(indexNum) {
 }
 
 function addItems(indexNum) {
-    // indexNum = myOrders.length - 1;
     let basketRef = document.getElementById("basket-items");
     basketRef.innerHTML += getBasketTemplate(indexNum);
-    // renderBasketItems(indexNum);
     let amountId = document.getElementById(`dish-amount-${indexNum}`);
     amountId.innerHTML = myOrders[indexNum].amount;
     let dishNameId = document.getElementById(`dish-name-${indexNum}`);
@@ -225,10 +223,10 @@ function orderCompleted() {
     document.getElementById("basket").style.display="none";
     myOrders = [];
     clearAddButtons();
+    renderBasketItems();
 }
 function clearAddButtons(){
     for (let i = 0; i < myDishes.length; i++) {
         document.getElementById(`add-to-basket-${i}`).innerHTML="Add to basket";
-        
     }
 }
