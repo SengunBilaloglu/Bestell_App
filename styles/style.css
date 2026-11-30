@@ -306,6 +306,11 @@ footer>span {
 
 .copyright-name {
     display: flex;
+    align-items: center;
+}
+.copyright-name > img{
+    width: 24px;
+    height: 24px;
 }
 
 .basket-items {
@@ -663,7 +668,7 @@ dialog[open] {
         flex-direction: column-reverse;
         justify-content: center;
         width: 300px;
-                gap: 10px;
+        gap: 10px;
     }
 
     .imprint-cookie {
@@ -672,7 +677,7 @@ dialog[open] {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-                gap: 10px;
+        gap: 10px;
     }
 
     .copyright-name {
