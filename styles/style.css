@@ -270,10 +270,6 @@ main {
     cursor: pointer;
 }
 
-.delete-button:hover img {
-    content: url("./assets/icons/delete-hover.png");
-}
-
 footer {
     width: 100%;
     height: 128px;
@@ -289,12 +285,27 @@ footer {
 footer>span {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 400;
+    width: 1000px;
 }
 
-footer>a {
+.imprint-cookie>a {
     text-decoration: none;
     color: rgba(255, 255, 255, 1);
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.imprint-cookie {
+    width: 500px;
+    justify-content: space-between;
+    display: flex;
+}
+
+.copyright-name {
+    display: flex;
 }
 
 .basket-items {
@@ -338,7 +349,7 @@ a {
 
 .dish-name {
     display: flex;
-    justify-content: left;
+    justify-content: space-between;
     text-align: left;
     width: 100%;
 }
@@ -466,7 +477,7 @@ dialog[open] {
     background-color: var(--sticky);
     box-sizing: border-box; */
 
-   
+
     left: 0;
     right: 0;
     bottom: 0;
@@ -499,7 +510,7 @@ dialog[open] {
         display: none;
     }
 
-    .footer{
+    .footer {
         margin-bottom: unset;
     }
 }
@@ -556,6 +567,7 @@ dialog[open] {
 
     .divider {
         height: 60px;
+        z-index: -999;
     }
 
     .divider-info {
@@ -565,7 +577,7 @@ dialog[open] {
         align-items: center;
         gap: 0px;
         position: absolute;
-        z-index: 1;
+        z-index: -999;
         height: 150px;
         margin-top: -50px;
     }
@@ -590,12 +602,14 @@ dialog[open] {
     .container {
         width: 320px;
     }
-    
-    .meals-div{
+
+    .meals-div {
         display: flex;
         flex-direction: column;
         justify-content: center;
+        align-items: center;
     }
+
     .meal-div {
         width: 300px;
         height: 250px;
@@ -625,12 +639,15 @@ dialog[open] {
         display: flex;
         flex-direction: column;
     }
-    .meal-name{
+
+    .meal-name {
         line-height: 1.2;
     }
-     .meal-description{
+
+    .meal-description {
         line-height: 1.2;
     }
+
     footer {
         height: 128px;
         /* width: 320px; */
@@ -638,7 +655,15 @@ dialog[open] {
         /* margin-bottom: 78px; */
         display: flex;
         flex-direction: column;
-        gap: 0;
+        gap: 10px;
+        padding-top: 20px;
+
     }
 
+    footer span,
+    a {
+        font-size: 18px;
+        font-weight: 400;
+
+    }
 }

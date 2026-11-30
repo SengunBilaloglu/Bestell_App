@@ -24,10 +24,16 @@ function getMealsTemplate(index) {
 function getBasketTemplate(orderIndex) {
     return `<div id="basket-item-${orderIndex}" class="basket-item">
                             <div class="dish-name">
-                                <p id="dish-amount-${orderIndex}"></p>x<p id="dish-name-${orderIndex}"> </p>
-                                 <a id="delete-button2-${orderIndex}" class="delete-button" onclick="deleteOrder(${orderIndex})">
-                                        <img src="./assets/icons/delete.png">
-                                    </a>
+                                <div style="display:flex">
+                                    <p id="dish-amount-${orderIndex}"></p>x<p id="dish-name-${orderIndex}"> </p>
+                                </div>
+                                <a id="delete-button2-${orderIndex}" class="delete-button" onclick="deleteOrder(${orderIndex})">
+                                    <img 
+                                            src="./assets/icons/delete.png"
+                                            onmouseover="this.src='./assets/icons/delete-hover.png'"
+                                            onmouseout="this.src='./assets/icons/delete.png'"
+                                        >
+                                </a>
                             </div>
                             <div class="delete-and-price">
                                 <div id="basket-delete-div-${orderIndex}" class="basket-delete-div">
