@@ -57,6 +57,33 @@ function renderBasketItems() {
     }
 }
 
+function renderBasketItemsDialog() {
+    let basketRef = document.getElementById("basket-items-dialog");
+    basketRef.innerHTML = "";
+    for (let i = 0; i < myOrders.length; i++) {
+        basketRef.innerHTML += getBasketTemplate(i);
+    }
+    for (let i = 0; i < myOrders.length; i++) {
+        let amountId = document.getElementById(`dish-amount-${i}`);
+        amountId.innerHTML = myOrders[i].amount;
+
+        let dishNameId = document.getElementById(`dish-name-${i}`);
+        dishNameId.innerHTML = myOrders[i].name;
+
+        let quantityId = document.getElementById(`quantity-${i}`);
+        quantityId.innerHTML = " " + myOrders[i].amount + " ";
+
+        let priceId = document.getElementById(`price-${i}`);
+        priceId.innerHTML = (myOrders[i].price * myOrders[i].amount).toFixed(2).toString().replace(".", ",") + "€";
+
+        if (myOrders[i].amount == 1) {
+            hideMinusButton(i);
+        } else {
+            showMinusButton(i);
+        }
+    }
+}
+
 function increaseItemsAmount(indexNum) {
     myOrders[indexNum].amount++;
     let amountId = document.getElementById(`dish-amount-${indexNum}`);
@@ -255,12 +282,24 @@ window.addEventListener("resize", () => {
     }
 });
 
-const myBasket = document.getElementById("myBasket");
+const dialogBasket = document.getElementById("dialog-basket");
 const closeBasket = document.getElementById("closeBasket");
+const dialogBasketFull=document.getElementById("dialog-basket-full");
+const dialogBasketEmpty=document.getElementById("dialog-basket-empty");
 
 closeBasket.addEventListener("click", () => {
-    myBasket.close();
+    dialogBasket.close();
 });
 function openBasket() {
-    myBasket.showModal();
+    dialogBasket.showModal();
+    if (myOrders.length>0) {
+        dialogBasketFull.style.display="flex";
+        dialogBasketEmpty.style.display="none";
+        subTotal();
+        renderBasketItemsDialog();
+    }
+    else{
+        dialogBasketEmpty.style.display="flex";
+        dialogBasketFull.style.display="none";
+    }
 }

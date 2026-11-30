@@ -161,27 +161,27 @@
         <span class="confirmed-header">Order confirmed!</span>
         <span class="confirmed-text">Your food is on the way!</span>
     </dialog>
-
-    <dialog id="myBasket">
+                        <!-- dialog-basket -->
+    <dialog id="dialog-basket" class="dialog-basket">
         <span class="dialog-header">
             <button class="close-btn" id="closeBasket" aria-label="Close">×</button>
         </span>
         <h3>Your Basket</h3>
-                <div class="basket-empty" id="basket-empty">
+                <div class="dialog-basket-empty" id="dialog-basket-empty">
                     <p>
                         Nothing here yet.<br>
                         Go ahead and choose something
                         delicious!
                     </p>
-                    <div class="basket-icon">
+                    <div class="dialog-basket-icon">
                         <img src="./assets/icons/basket-big.png">
                     </div>
                 </div>
-                <div class="basket-full" id="basket-full">
-                    <div id="basket-items" class="basket-items">
+                <div class="dialog-basket-full" id="dialog-basket-full">
+                    <div id="basket-items-dialog" class="basket-items-dialog">
 
                     </div>
-                    <div id="payment-div" class="payment-div">
+                    <div id="dialog-payment-div" class="dialog-payment-div">
                         <div class="subtotal-div">
                             <p>Subtotal</p>
                             <p id="subtotal">€</p>
@@ -196,7 +196,7 @@
                             <p id="total">€</p>
                         </div>
                         <div class="button-div">
-                            <button class="buy-now-price" id="buy-now-price" onclick="orderCompleted()">
+                            <button class="buy-now-price-dialog" id="buy-now-price-dialog" onclick="orderCompleted()">
                                 Buy now (Price)
                             </button>
                         </div>

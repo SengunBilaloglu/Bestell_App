@@ -110,6 +110,7 @@ main {
     font-weight: 700;
     color: var(--divider-text);
 }
+
 .divider-header-mobile {
     display: none;
 }
@@ -234,6 +235,72 @@ main {
     width: 1440px;
     justify-content: end;
     height: 0;
+}
+
+#dialog-basket {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    border: none;
+    border-radius: 30px;
+    padding: 0;
+    width: 300px;
+    height: 660px;
+    background-color: var(--sticky);
+    color: var(--meal-bg);
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    border: 1px solid var(--sticky);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.dialog-basket>h3 {
+    font-size: 32px;
+    font-weight: 700;
+    padding-top: 25px;
+    color: var(--meal-bg);
+}
+
+.dialog-basket-empty>p {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--meal-bg);
+    text-align: center;
+}
+
+.dialog-basket-empty {
+    /* display: none; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+}
+
+.dialog-basket-full {
+    flex-direction: column;
+    align-items: center;
+}
+
+.dialog-payment-div {
+    width: 280px;
+}
+
+.buy-now-price-dialog {
+    width: 280px;
+    height: 54px;
+    border-radius: 60px;
+    color: var(--button-color);
+    background-color: var(--navbar);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0%;
+    cursor: pointer;
 }
 
 .basket>h3 {
@@ -431,28 +498,6 @@ dialog::backdrop {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-}
-
-#myBasket {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    margin: 0;
-    border: none;
-    border-radius: 30px;
-    padding: 20px;
-    width: 340px;
-    height: 660px;
-    background-color: var(--sticky);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid var(--sticky);
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
 }
 
 dialog[open] {
