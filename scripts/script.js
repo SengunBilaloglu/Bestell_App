@@ -61,19 +61,19 @@ function renderBasketItemsDialog() {
     let basketRef = document.getElementById("basket-items-dialog");
     basketRef.innerHTML = "";
     for (let i = 0; i < myOrders.length; i++) {
-        basketRef.innerHTML += getBasketTemplate(i);
+        basketRef.innerHTML += getDialogBasketTemplate(i);
     }
     for (let i = 0; i < myOrders.length; i++) {
-        let amountId = document.getElementById(`dish-amount-${i}`);
+        let amountId = document.getElementById(`dish-amount-d${i}`);
         amountId.innerHTML = myOrders[i].amount;
 
-        let dishNameId = document.getElementById(`dish-name-${i}`);
+        let dishNameId = document.getElementById(`dish-name-d${i}`);
         dishNameId.innerHTML = myOrders[i].name;
 
-        let quantityId = document.getElementById(`quantity-${i}`);
+        let quantityId = document.getElementById(`quantity-d${i}`);
         quantityId.innerHTML = " " + myOrders[i].amount + " ";
 
-        let priceId = document.getElementById(`price-${i}`);
+        let priceId = document.getElementById(`price-d${i}`);
         priceId.innerHTML = (myOrders[i].price * myOrders[i].amount).toFixed(2).toString().replace(".", ",") + "€";
 
         if (myOrders[i].amount == 1) {
@@ -255,6 +255,7 @@ closeDialog.addEventListener("click", () => {
 function orderCompleted() {
     myDialog.showModal();
     document.getElementById("basket").style.display = "none";
+    document.getElementById("dialog-basket").style.display = "none";
     myOrders = [];
     clearAddButtons();
     renderBasketItems();
@@ -295,11 +296,16 @@ function openBasket() {
     if (myOrders.length>0) {
         dialogBasketFull.style.display="flex";
         dialogBasketEmpty.style.display="none";
-        subTotal();
+        setPriceDialog();
         renderBasketItemsDialog();
     }
     else{
         dialogBasketEmpty.style.display="flex";
         dialogBasketFull.style.display="none";
     }
+}
+function setPriceDialog() {
+    document.getElementById("subtotal-dialog").innerHTML = calculateSubtotal().toFixed(2).toString().replace(".", ",") + "€";
+    document.getElementById("total-dialog").innerHTML = calculateTotalPrice(calculateSubtotal()).toFixed(2).toString().replace(".", ",") + "€";
+    document.getElementById("buy-now-price-dialog").innerHTML = "Buy now ( " + calculateTotalPrice(calculateSubtotal()).toFixed(2).toString().replace(".", ",") + "€ )";
 }

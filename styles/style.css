@@ -289,6 +289,19 @@ main {
 
 .dialog-payment-div {
     width: 280px;
+    margin-top: 20px;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.basket-items-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 280px;
+    height: 350px;
+    overflow-y: auto;
 }
 
 .buy-now-price-dialog {
@@ -398,8 +411,8 @@ footer>span {
 }
 
 .basket-item {
-    width: 340px;
-    height: 129px;
+    /* width: 340px;
+    height: 129px; */
     gap: 10px;
     display: flex;
     flex-direction: column;
