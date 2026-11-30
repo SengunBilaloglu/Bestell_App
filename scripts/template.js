@@ -1,6 +1,6 @@
 function getMealsTemplate(index) {
     return `<article id="meal" class="meal-div">
-                    <img id="meal-img-${index}" src="./assets/img/${myDishes[index].img}" alt="meal-img" class="meal-img">
+                    <img id="meal-img-${index}" src="./assets/meal-images/p${index+1}.jpg" alt="meal-img" class="meal-img">
                     <div id="meal-text" class="meal-text">
                         <div class="header-and-description">
                             <div id="meal-name-${index}" class="meal-name">
@@ -31,8 +31,7 @@ function getBasketTemplate(orderIndex) {
                                     <img 
                                             src="./assets/icons/delete.png"
                                             onmouseover="this.src='./assets/icons/delete-hover.png'"
-                                            onmouseout="this.src='./assets/icons/delete.png'"
-                                        >
+                                            onmouseout="this.src='./assets/icons/delete.png'">
                                 </a>
                             </div>
                             <div class="delete-and-price">

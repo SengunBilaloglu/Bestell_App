@@ -146,14 +146,13 @@ function addToBasket(index) {
         document.getElementById(`add-to-basket-${index}`).innerHTML = "Added " + myOrders[indexNum].amount;
     }
     if (window.innerWidth >= 1440) {
-            document.getElementById("basket-full").style.display = "flex";
-            document.getElementById("basket-empty").style.display = "none";
-            setPrice();
-        }
-        else {
-            document.getElementById("basket").style.display = "none";
-        }
-    
+        document.getElementById("basket-full").style.display = "flex";
+        document.getElementById("basket-empty").style.display = "none";
+        setPrice();
+    }
+    else {
+        document.getElementById("basket").style.display = "none";
+    }
 }
 
 function getOrderIndex(dishIndex) {
@@ -244,8 +243,15 @@ window.addEventListener("resize", () => {
         document.getElementById("basket").style.display = "none";
     } else {
         document.getElementById("basket").style.display = "flex";
-        document.getElementById("basket-full").style.display = "flex";
+        if (myOrders.length > 0) {
+            document.getElementById("basket-full").style.display = "flex";
             document.getElementById("basket-empty").style.display = "none";
-        setPrice();
+            setPrice();
+        }
+        else {
+            document.getElementById("basket-full").style.display = "none";
+            document.getElementById("basket-empty").style.display = "flex";
+        }
+
     }
 });
