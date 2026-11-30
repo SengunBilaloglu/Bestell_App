@@ -416,7 +416,7 @@ dialog::backdrop {
     background: rgba(0, 0, 0, 0.5);
 }
 
-dialog {
+#myDialog {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -431,6 +431,28 @@ dialog {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+#myBasket {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    border: none;
+    border-radius: 30px;
+    padding: 20px;
+    width: 340px;
+    height: 660px;
+    background-color: var(--sticky);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--sticky);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
 }
 
 dialog[open] {
