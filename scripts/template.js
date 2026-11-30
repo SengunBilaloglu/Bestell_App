@@ -16,6 +16,7 @@ function getMealsTemplate(index) {
                             </div>
                             <button id="add-to-basket-${index}" class="add-to-basket" onclick="addToBasket(${index})">
                                 Add to basket
+                            </button>
                         </div>
                     </div>
                 </article>`

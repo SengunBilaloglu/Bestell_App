@@ -12,7 +12,8 @@
 }
 
 nav {
-    width: 1440px;
+    width: 100%;
+    max-width: 1440px;
 }
 
 ul {
@@ -48,7 +49,7 @@ ul {
     justify-content: center;
     align-items: center;
     gap: 26px;
-    width: 870px;
+    /* width: 870px; */
     height: 75px;
 }
 
@@ -108,6 +109,9 @@ main {
     font-size: 40px;
     font-weight: 700;
     color: var(--divider-text);
+}
+.divider-header-mobile {
+    display: none;
 }
 
 .meals-div {
@@ -519,6 +523,10 @@ dialog[open] {
         width: 100%;
     }
 
+    .container-aside {
+        width: 100%;
+    }
+
     .basket {
         display: none;
     }
@@ -575,7 +583,7 @@ dialog[open] {
         align-items: center;
         gap: 0px;
         position: absolute;
-        z-index: -999;
+        /* z-index: -999; */
         height: 150px;
         margin-top: -50px;
     }
@@ -687,6 +695,10 @@ dialog[open] {
         width: 100%;
     }
 
+    .container-aside {
+        width: 100%;
+    }
+
     .basket {
         display: none;
     }
@@ -744,7 +756,7 @@ dialog[open] {
         align-items: center;
         gap: 0px;
         position: absolute;
-        z-index: -999;
+        /* z-index: -999; */
         height: 150px;
         margin-top: -50px;
     }
@@ -857,6 +869,10 @@ dialog[open] {
         width: 100%;
     }
 
+    .container-aside {
+        width: 100%;
+    }
+
     .basket {
         display: none;
     }
@@ -867,7 +883,7 @@ dialog[open] {
 
     .hero-img {
         width: 748px;
-        height: 600px;
+        height: 400px;
         margin-top: 10px;
         border-radius: 16px;
     }
@@ -913,7 +929,7 @@ dialog[open] {
         align-items: center;
         gap: 0px;
         position: absolute;
-        z-index: -999;
+        /* z-index: -999; */
         height: 150px;
         margin-top: -50px;
     }
