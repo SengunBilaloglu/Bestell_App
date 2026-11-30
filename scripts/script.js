@@ -252,6 +252,15 @@ window.addEventListener("resize", () => {
             document.getElementById("basket-full").style.display = "none";
             document.getElementById("basket-empty").style.display = "flex";
         }
-
     }
 });
+
+const myBasket = document.getElementById("myBasket");
+const closeBasket = document.getElementById("closeBasket");
+
+closeBasket.addEventListener("click", () => {
+    myBasket.close();
+});
+function openBasket() {
+    myBasket.showModal();
+}

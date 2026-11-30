@@ -152,6 +152,7 @@
         </span>
     </footer>
 
+
     <dialog id="myDialog">
         <span class="dialog-header">
             <button class="close-btn" id="closeDialog" aria-label="Close">×</button>
@@ -161,21 +162,64 @@
         <span class="confirmed-text">Your food is on the way!</span>
     </dialog>
 
+    <dialog id="myBasket">
+        <span class="dialog-header">
+            <button class="close-btn" id="closeBasket" aria-label="Close">×</button>
+        </span>
+        <h3>Your Basket</h3>
+                <div class="basket-empty" id="basket-empty">
+                    <p>
+                        Nothing here yet.<br>
+                        Go ahead and choose something
+                        delicious!
+                    </p>
+                    <div class="basket-icon">
+                        <img src="./assets/icons/basket-big.png">
+                    </div>
+                </div>
+                <div class="basket-full" id="basket-full">
+                    <div id="basket-items" class="basket-items">
+
+                    </div>
+                    <div id="payment-div" class="payment-div">
+                        <div class="subtotal-div">
+                            <p>Subtotal</p>
+                            <p id="subtotal">€</p>
+                        </div>
+                        <div class="delivery-fee-div">
+                            <p>Delivery fee</p>
+                            <p id="subtotal">4,99€</p>
+                        </div>
+                        <hr>
+                        <div class="total-div">
+                            <p>Total</p>
+                            <p id="total">€</p>
+                        </div>
+                        <div class="button-div">
+                            <button class="buy-now-price" id="buy-now-price" onclick="orderCompleted()">
+                                Buy now (Price)
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+    </dialog>
+
     <section class="menu-bar-mobile">
         <div class="menu-bar-container">
             <a href="index.html"><img src="./assets/icons/home.png"
                     onmouseenter="this.src='./assets/icons/home-active.png'"
                     onmouseout="this.src='./assets/icons/home.png'" alt="home">
             </a>
-            <a href=""><img src="./assets/icons/profile.png" 
+            <a href="#"><img src="./assets/icons/profile.png" 
                     onmouseenter="this.src='./assets/icons/profile-active.png'"
                     onmouseout="this.src='./assets/icons/profile.png'" alt="profile">
             </a>
-            <a href=""><img src="./assets/icons/orders.png" 
+            <a href="#"><img src="./assets/icons/orders.png" 
                     onmouseenter="this.src='./assets/icons/orders-active.png'"
                     onmouseout="this.src='./assets/icons/orders.png'" alt="orders">
             </a>
-            <a href=""><img src="./assets/icons/basket.png" 
+            <a href="#" onclick="openBasket()"><img src="./assets/icons/basket.png" 
                     onmouseenter="this.src='./assets/icons/basket-active.png'"
                     onmouseout="this.src='./assets/icons/basket.png'" alt="basket">
             </a>
