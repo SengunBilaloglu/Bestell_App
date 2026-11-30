@@ -117,7 +117,9 @@ main {
 
 .meal-div {
     width: 713px;
-    height: 141px;
+    /* height: 141px; */
+    height: auto;
+    gap: 10px;
     background-color: var(--meal-bg);
     border-radius: 12px;
     gap: 15px;
@@ -138,6 +140,7 @@ main {
     display: flex;
     justify-content: left;
     align-items: center;
+    gap: 10px;
 }
 
 .header-and-description {
@@ -308,7 +311,8 @@ footer>span {
     display: flex;
     align-items: center;
 }
-.copyright-name > img{
+
+.copyright-name>img {
     width: 24px;
     height: 24px;
 }
@@ -466,23 +470,6 @@ dialog[open] {
 }
 
 .menu-bar-mobile {
-    /* width: 100%;
-    display: flex;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    justify-content: center;
-    align-items: center;
-    height: 78px;
-    padding-top: 24px;
-    padding-bottom: 24px;
-    padding-left: 25px;
-    padding-right: 25px;
-    background-color: var(--sticky);
-    box-sizing: border-box; */
-
-
     left: 0;
     right: 0;
     bottom: 0;
@@ -509,6 +496,7 @@ dialog[open] {
         display: none;
     }
 }
+
 @media screen and (max-width:320px) {
     .basket {
         display: none;
@@ -622,12 +610,13 @@ dialog[open] {
 
     .meal-div {
         width: 300px;
-        height: 250px;
+        /* height: 250px; */
+        height: auto;
+        gap: 10px;
         flex-direction: column;
         align-items: center;
         padding: 10px;
         box-sizing: border-box;
-        gap: 0px;
     }
 
     .meal-img {
@@ -637,6 +626,7 @@ dialog[open] {
 
     .meal-text {
         flex-direction: column;
+
     }
 
     .price-and-add {
@@ -646,7 +636,7 @@ dialog[open] {
     }
 
     .header-and-description {
-        width: unset;
+        width: 280px;
         display: flex;
         flex-direction: column;
     }
@@ -690,6 +680,7 @@ dialog[open] {
         display: flex;
     }
 }
+
 @media screen and (min-width:375px) and (max-width:768px) {
     .menu-bar-mobile {
         display: flex;
@@ -788,12 +779,14 @@ dialog[open] {
 
     .meal-div {
         width: 375px;
-        height: 250px;
+        /* height: 250px; */
+        height: auto;
+        gap: 10px;
         flex-direction: column;
         align-items: center;
         padding: 10px;
         box-sizing: border-box;
-        gap: 0px;
+        /* gap: 0px; */
     }
 
     .meal-img {
@@ -803,6 +796,7 @@ dialog[open] {
 
     .meal-text {
         flex-direction: column;
+        gap: 10px;
     }
 
     .price-and-add {
@@ -812,7 +806,7 @@ dialog[open] {
     }
 
     .header-and-description {
-        width: unset;
+        width: 355px;
         display: flex;
         flex-direction: column;
     }
@@ -856,6 +850,7 @@ dialog[open] {
         display: flex;
     }
 }
+
 @media screen and (min-width:768px) and (max-width:1439px) {
     .menu-bar-mobile {
         display: flex;
@@ -953,7 +948,8 @@ dialog[open] {
 
     .meal-div {
         width: 768px;
-        height: 250px;
+        /* height: 250px; */
+        height: auto;
         flex-direction: column;
         align-items: center;
         padding: 10px;

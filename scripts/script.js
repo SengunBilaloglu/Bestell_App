@@ -114,8 +114,13 @@ function addItems(indexNum) {
 
 function addToBasket(index) {
     let indexNum = getOrderIndex(index);
-    document.getElementById("basket-full").style.display = "flex";
-    document.getElementById("basket-empty").style.display = "none";
+    if (window.innerWidth >= 1440) {
+        document.getElementById("basket-full").style.display = "flex";
+        document.getElementById("basket-empty").style.display = "none";
+    }
+    else {
+        document.getElementById("basket").style.display = "none";
+    }
     if (indexNum == -1) {
         myOrders.push(
             {
@@ -125,6 +130,13 @@ function addToBasket(index) {
                 amount: 1
             }
         );
+        if (window.innerWidth >= 1440) {
+            document.getElementById("basket-full").style.display = "flex";
+            document.getElementById("basket-empty").style.display = "none";
+        }
+        else {
+            document.getElementById("basket").style.display = "none";
+        }
         indexNum = myOrders.length - 1;
         addItems(indexNum);
         document.getElementById(`add-to-basket-${index}`).innerHTML = "Added " + myOrders[indexNum].amount;
@@ -133,7 +145,15 @@ function addToBasket(index) {
         increaseItemsAmount(indexNum);
         document.getElementById(`add-to-basket-${index}`).innerHTML = "Added " + myOrders[indexNum].amount;
     }
-    setPrice();
+    if (window.innerWidth >= 1440) {
+            document.getElementById("basket-full").style.display = "flex";
+            document.getElementById("basket-empty").style.display = "none";
+            setPrice();
+        }
+        else {
+            document.getElementById("basket").style.display = "none";
+        }
+    
 }
 
 function getOrderIndex(dishIndex) {
@@ -218,3 +238,14 @@ function clearAddButtons() {
         document.getElementById(`add-to-basket-${i}`).innerHTML = "Add to basket";
     }
 }
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth < 1440) {
+        document.getElementById("basket").style.display = "none";
+    } else {
+        document.getElementById("basket").style.display = "flex";
+        document.getElementById("basket-full").style.display = "flex";
+            document.getElementById("basket-empty").style.display = "none";
+        setPrice();
+    }
+});
