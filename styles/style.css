@@ -650,20 +650,32 @@ dialog[open] {
 
     footer {
         height: 128px;
-        /* width: 320px; */
         justify-content: left;
-        /* margin-bottom: 78px; */
         display: flex;
         flex-direction: column;
         gap: 10px;
         padding-top: 20px;
-
     }
 
-    footer span,
-    a {
-        font-size: 18px;
-        font-weight: 400;
+    footer>span {
+        display: flex;
+        align-items: center;
+        flex-direction: column-reverse;
+        justify-content: center;
+        width: 300px;
+                gap: 10px;
+    }
 
+    .imprint-cookie {
+        width: 300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+                gap: 10px;
+    }
+
+    .copyright-name {
+        display: flex;
     }
 }
