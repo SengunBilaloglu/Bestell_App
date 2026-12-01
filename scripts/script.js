@@ -142,43 +142,33 @@ function addItems(indexNum) {
 
 function addToBasket(index) {
     let indexNum = getOrderIndex(index);
-    if (window.innerWidth >= 1440) {
-        document.getElementById("basket-full").style.display = "flex";
-        document.getElementById("basket-empty").style.display = "none";
-    }
-    else {
-        document.getElementById("basket").style.display = "none";
-    }
     if (indexNum == -1) {
-        myOrders.push(
-            {
-                productId: myDishes[index].productId,
-                name: myDishes[index].name,
-                price: myDishes[index].price,
-                amount: 1
-            }
-        );
-        if (window.innerWidth >= 1440) {
-            document.getElementById("basket-full").style.display = "flex";
-            document.getElementById("basket-empty").style.display = "none";
-        }
-        else {
-            document.getElementById("basket").style.display = "none";
-        }
+        myOrders.push({
+            productId: myDishes[index].productId,
+            name: myDishes[index].name,
+            price: myDishes[index].price,
+            amount: 1
+        });
         indexNum = myOrders.length - 1;
         addItems(indexNum);
-        document.getElementById(`add-to-basket-${index}`).innerHTML = "Added " + myOrders[indexNum].amount;
-        document.getElementById("basket").style.display = "flex";
+        document.getElementById(`add-to-basket-${index}`).innerHTML =
+            "Added " + myOrders[indexNum].amount;
     } else {
         increaseItemsAmount(indexNum);
-        document.getElementById(`add-to-basket-${index}`).innerHTML = "Added " + myOrders[indexNum].amount;
+
+        document.getElementById(`add-to-basket-${index}`).innerHTML =
+            "Added " + myOrders[indexNum].amount;
     }
+    updateBasketDisplay();
+}
+
+function updateBasketDisplay() {
     if (window.innerWidth >= 1440) {
         document.getElementById("basket-full").style.display = "flex";
         document.getElementById("basket-empty").style.display = "none";
+        document.getElementById("basket").style.display = "flex";
         setPrice();
-    }
-    else {
+    } else {
         document.getElementById("basket").style.display = "none";
     }
 }
