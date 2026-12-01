@@ -1,7 +1,3 @@
-function init() {
-    render();
-}
-
 function render() {
     let burgersRef = document.getElementById("burger-meals");
     burgersRef.innerHTML = "";
