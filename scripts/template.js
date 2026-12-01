@@ -59,7 +59,7 @@ function getDialogBasketTemplate(orderIndex) {
                                 <div style="display:flex">
                                     <p id="dish-amount-d${orderIndex}"></p>x<p id="dish-name-d${orderIndex}"> </p>
                                 </div>
-                                <a id="delete-button2-d${orderIndex}" class="delete-button" onclick="deleteOrder(${orderIndex})">
+                                <a id="delete-button2-d${orderIndex}" class="delete-button" onclick="deleteOrderDialog(${orderIndex})">
                                     <img 
                                             src="./assets/icons/delete.png"
                                             onmouseover="this.src='./assets/icons/delete-hover.png'"
@@ -68,12 +68,12 @@ function getDialogBasketTemplate(orderIndex) {
                             </div>
                             <div class="delete-and-price">
                                 <div id="basket-delete-div-d${orderIndex}" class="basket-delete-div">
-                                    <a id="delete-button-d${orderIndex}" class="delete-button" onclick="deleteOrder(${orderIndex})">
+                                    <a id="delete-button-d${orderIndex}" class="delete-button" onclick="deleteOrderDialog(${orderIndex})">
                                         <img id="delete-img" src="./assets/icons/delete.png">
                                     </a>
-                                    <a id="minus-button-d${orderIndex}" class="minus-button" onclick="decreaseItemsAmount(${orderIndex})"> - </a>
+                                    <a id="minus-button-d${orderIndex}" class="minus-button" onclick="decreaseItemsAmountDialog(${orderIndex})"> - </a>
                                     <p id="quantity-d${orderIndex}">1</p>
-                                    <a id="plus-button-d${orderIndex}" class="plus-button" onclick="increaseItemsAmount(${orderIndex})"> + </a>
+                                    <a id="plus-button-d${orderIndex}" class="plus-button" onclick="increaseItemsAmountDialog(${orderIndex})"> + </a>
                                 </div>
                                 <div id="price-div">
                                     <p id="price-d${orderIndex}">€</p>

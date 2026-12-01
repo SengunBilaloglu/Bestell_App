@@ -253,12 +253,14 @@ closeDialog.addEventListener("click", () => {
 });
 
 function orderCompleted() {
-    myDialog.showModal();
+    if (dialogBasket.open) {
+        dialogBasket.close();
+    }
     document.getElementById("basket").style.display = "none";
-    document.getElementById("dialog-basket").style.display = "none";
     myOrders = [];
     clearAddButtons();
     renderBasketItems();
+    myDialog.showModal();
 }
 function clearAddButtons() {
     for (let i = 0; i < myDishes.length; i++) {
@@ -285,23 +287,23 @@ window.addEventListener("resize", () => {
 
 const dialogBasket = document.getElementById("dialog-basket");
 const closeBasket = document.getElementById("closeBasket");
-const dialogBasketFull=document.getElementById("dialog-basket-full");
-const dialogBasketEmpty=document.getElementById("dialog-basket-empty");
+const dialogBasketFull = document.getElementById("dialog-basket-full");
+const dialogBasketEmpty = document.getElementById("dialog-basket-empty");
 
 closeBasket.addEventListener("click", () => {
     dialogBasket.close();
 });
 function openBasket() {
     dialogBasket.showModal();
-    if (myOrders.length>0) {
-        dialogBasketFull.style.display="flex";
-        dialogBasketEmpty.style.display="none";
+    if (myOrders.length > 0) {
+        dialogBasketFull.style.display = "flex";
+        dialogBasketEmpty.style.display = "none";
         setPriceDialog();
         renderBasketItemsDialog();
     }
-    else{
-        dialogBasketEmpty.style.display="flex";
-        dialogBasketFull.style.display="none";
+    else {
+        dialogBasketEmpty.style.display = "flex";
+        dialogBasketFull.style.display = "none";
     }
 }
 function setPriceDialog() {
@@ -353,5 +355,18 @@ function decreaseItemsAmountDialog(indexNum) {
         showMinusButtonDialog(indexNum);
     }
     renderBasketItemsDialog();
+    setPriceDialog();
+}
+function deleteOrderDialog(orderIndex) {
+    document.getElementById(`add-to-basket-${getDishIndex(orderIndex)}`).innerHTML = "Add to basket";
+    myOrders.splice(orderIndex, 1);
+    renderBasketItemsDialog();
+    if (myOrders.length > 0) {
+        setPriceDialog();
+    }
+    else {
+        document.getElementById("dialog-basket-full").style.display = "none";
+        document.getElementById("dialog-basket-empty").style.display = "flex";
+    }
     setPriceDialog();
 }
