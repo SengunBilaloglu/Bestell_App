@@ -36,19 +36,20 @@ function renderBasketItems() {
     for (let i = 0; i < myOrders.length; i++) {
         basketRef.innerHTML += getBasketTemplate(i);
     }
+    renderBasketDetails();
+}
+
+function renderBasketDetails() {
     for (let i = 0; i < myOrders.length; i++) {
         let amountId = document.getElementById(`dish-amount-${i}`);
         amountId.innerHTML = myOrders[i].amount;
-
         let dishNameId = document.getElementById(`dish-name-${i}`);
         dishNameId.innerHTML = myOrders[i].name;
-
         let quantityId = document.getElementById(`quantity-${i}`);
         quantityId.innerHTML = " " + myOrders[i].amount + " ";
-
         let priceId = document.getElementById(`price-${i}`);
-        priceId.innerHTML = (myOrders[i].price * myOrders[i].amount).toFixed(2).toString().replace(".", ",") + "€";
-
+        priceId.innerHTML = (myOrders[i].price * myOrders[i].amount)
+            .toFixed(2).toString().replace(".", ",") + "€";
         if (myOrders[i].amount == 1) {
             hideMinusButton(i);
         } else {
