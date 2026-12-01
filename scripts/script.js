@@ -1,9 +1,9 @@
 const myDialog = document.getElementById("myDialog");
 const closeDialog = document.getElementById("closeDialog");
 const dialogBasket = document.getElementById("dialog-basket");
-const closeBasket = document.getElementById("closeBasket");
-const dialogBasketFull = document.getElementById("dialog-basket-full");
-const dialogBasketEmpty = document.getElementById("dialog-basket-empty");
+// const closeBasket = document.getElementById("closeBasket");
+// const dialogBasketFull = document.getElementById("dialog-basket-full");
+// const dialogBasketEmpty = document.getElementById("dialog-basket-empty");
 
 function render() {
     let burgersRef = document.getElementById("burger-meals");
@@ -280,23 +280,23 @@ window.addEventListener("resize", () => {
     }
 });
 
-closeBasket.addEventListener("click", () => {
-    dialogBasket.close();
-});
+// closeBasket.addEventListener("click", () => {
+//     dialogBasket.close();
+// });
 
-function openBasket() {
-    dialogBasket.showModal();
-    if (myOrders.length > 0) {
-        dialogBasketFull.style.display = "flex";
-        dialogBasketEmpty.style.display = "none";
-        setPriceDialog();
-        renderBasketItemsDialog();
-    }
-    else {
-        dialogBasketEmpty.style.display = "flex";
-        dialogBasketFull.style.display = "none";
-    }
-}
+// function openBasket() {
+//     dialogBasket.showModal();
+//     if (myOrders.length > 0) {
+//         dialogBasketFull.style.display = "flex";
+//         dialogBasketEmpty.style.display = "none";
+//         setPriceDialog();
+//         renderBasketItemsDialog();
+//     }
+//     else {
+//         dialogBasketEmpty.style.display = "flex";
+//         dialogBasketFull.style.display = "none";
+//     }
+// }
 function setPriceDialog() {
     document.getElementById("subtotal-dialog").innerHTML = calculateSubtotal().toFixed(2).toString().replace(".", ",") + "€";
     document.getElementById("total-dialog").innerHTML = calculateTotalPrice(calculateSubtotal()).toFixed(2).toString().replace(".", ",") + "€";
