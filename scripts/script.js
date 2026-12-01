@@ -5,15 +5,19 @@ function render() {
     pizzasRef.innerHTML = "";
     let saladsRef = document.getElementById("salad-meals");
     saladsRef.innerHTML = "";
+    renderMeals();
+}
+
+function renderMeals() {
     for (let i = 0; i < myDishes.length; i++) {
         if (myDishes[i].categoryID == 1) {
-            burgersRef.innerHTML += getMealsTemplate(i);
+            document.getElementById("burger-meals").innerHTML += getMealsTemplate(i);
         }
         else if (myDishes[i].categoryID == 2) {
-            pizzasRef.innerHTML += getMealsTemplate(i);
+            document.getElementById("pizza-meals").innerHTML += getMealsTemplate(i);
         }
         else if (myDishes[i].categoryID == 3) {
-            saladsRef.innerHTML += getMealsTemplate(i);
+            document.getElementById("salad-meals").innerHTML += getMealsTemplate(i);
         }
         let mealNameRef = document.getElementById(`meal-name-${i}`);
         mealNameRef.innerHTML = myDishes[i].name;
