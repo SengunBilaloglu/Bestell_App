@@ -77,9 +77,9 @@ function renderBasketItemsDialog() {
         priceId.innerHTML = (myOrders[i].price * myOrders[i].amount).toFixed(2).toString().replace(".", ",") + "€";
 
         if (myOrders[i].amount == 1) {
-            hideMinusButton(i);
+            hideMinusButtonDialog(i);
         } else {
-            showMinusButton(i);
+            showMinusButtonDialog(i);
         }
     }
 }
@@ -308,4 +308,50 @@ function setPriceDialog() {
     document.getElementById("subtotal-dialog").innerHTML = calculateSubtotal().toFixed(2).toString().replace(".", ",") + "€";
     document.getElementById("total-dialog").innerHTML = calculateTotalPrice(calculateSubtotal()).toFixed(2).toString().replace(".", ",") + "€";
     document.getElementById("buy-now-price-dialog").innerHTML = "Buy now ( " + calculateTotalPrice(calculateSubtotal()).toFixed(2).toString().replace(".", ",") + "€ )";
+}
+function hideMinusButtonDialog(index) {
+    document.getElementById(`minus-button-d${index}`).style.display = "none";
+    document.getElementById(`delete-button-d${index}`).style.display = "flex";
+    document.getElementById(`delete-button2-d${index}`).style.display = "none";
+}
+
+function showMinusButtonDialog(index) {
+    document.getElementById(`minus-button-d${index}`).style.display = "flex";
+    document.getElementById(`delete-button-d${index}`).style.display = "none";
+    document.getElementById(`delete-button2-d${index}`).style.display = "flex";
+}
+function increaseItemsAmountDialog(indexNum) {
+    myOrders[indexNum].amount++;
+    let amountId = document.getElementById(`dish-amount-d${indexNum}`);
+    amountId.innerHTML = myOrders[indexNum].amount;
+    let quantityId = document.getElementById(`quantity-d${indexNum}`);
+    quantityId.innerHTML = " " + myOrders[indexNum].amount + " ";
+    let priceId = document.getElementById(`price-d${indexNum}`);
+    priceId.innerHTML = (myOrders[indexNum].price * myOrders[indexNum].amount).toFixed(2).toString().replace(".", ",") + "€";
+
+    if (myOrders[indexNum].amount == 1) {
+        hideMinusButtonDialog(indexNum);
+    } else {
+        showMinusButtonDialog(indexNum);
+    }
+    renderBasketItemsDialog();
+    setPriceDialog();
+}
+
+function decreaseItemsAmountDialog(indexNum) {
+    myOrders[indexNum].amount--;
+    let amountId = document.getElementById(`dish-amount-d${indexNum}`);
+    amountId.innerHTML = myOrders[indexNum].amount;
+    let quantityId = document.getElementById(`quantity-d${indexNum}`);
+    quantityId.innerHTML = " " + myOrders[indexNum].amount + " ";
+    let priceId = document.getElementById(`price-d${indexNum}`);
+    priceId.innerHTML = (myOrders[indexNum].price * myOrders[indexNum].amount).toFixed(2).toString().replace(".", ",") + "€";
+
+    if (myOrders[indexNum].amount == 1) {
+        hideMinusButtonDialog(indexNum);
+    } else {
+        showMinusButtonDialog(indexNum);
+    }
+    renderBasketItemsDialog();
+    setPriceDialog();
 }
