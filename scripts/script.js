@@ -1,3 +1,10 @@
+const myDialog = document.getElementById("myDialog");
+const closeDialog = document.getElementById("closeDialog");
+const dialogBasket = document.getElementById("dialog-basket");
+const closeBasket = document.getElementById("closeBasket");
+const dialogBasketFull = document.getElementById("dialog-basket-full");
+const dialogBasketEmpty = document.getElementById("dialog-basket-empty");
+
 function render() {
     let burgersRef = document.getElementById("burger-meals");
     burgersRef.innerHTML = "";
@@ -236,9 +243,6 @@ function showMinusButton(index) {
     document.getElementById(`delete-button2-${index}`).style.display = "flex";
 }
 
-const myDialog = document.getElementById("myDialog");
-const closeDialog = document.getElementById("closeDialog");
-
 closeDialog.addEventListener("click", () => {
     myDialog.close();
 });
@@ -276,14 +280,10 @@ window.addEventListener("resize", () => {
     }
 });
 
-const dialogBasket = document.getElementById("dialog-basket");
-const closeBasket = document.getElementById("closeBasket");
-const dialogBasketFull = document.getElementById("dialog-basket-full");
-const dialogBasketEmpty = document.getElementById("dialog-basket-empty");
-
 closeBasket.addEventListener("click", () => {
     dialogBasket.close();
 });
+
 function openBasket() {
     dialogBasket.showModal();
     if (myOrders.length > 0) {
