@@ -53,6 +53,24 @@ ul {
     height: 75px;
 }
 
+.logo {
+    white-space: nowrap;
+}
+
+.burger {
+    color: var(--navbar);
+    font-family: 'Palanquin Dark';
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.house {
+    color: var(--hero1);
+    font-family: 'Palanquin Dark';
+    font-size: 48px;
+    font-weight: 700;
+}
+
 .div-rating {
     display: flex;
     justify-content: center;
